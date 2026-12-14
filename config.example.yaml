@@ -1,0 +1,23 @@
+# Example configuration - every number below is an example value only,
+# replace with your own thresholds in real deployments.
+
+# A continuation recorded within this many seconds of the handoff
+# counts as continued (the same-turn rule, with slack).
+continuation_window_seconds: 300  # example
+
+# No continuation after this many seconds means the handoff is
+# dropped rather than merely stalled. Must be >= the window.
+stall_after_seconds: 3600  # example
+
+# Example events, as a caller might record them from its own log.
+events:
+  - task_id: research-1
+    kind: subagent
+    handoff_at: "2026-01-01T10:00:00Z"
+    continuation_at: "2026-01-01T10:02:00Z"
+    terminal: false
+  - task_id: checkout-2
+    kind: browser
+    handoff_at: "2026-01-01T08:00:00Z"
+    continuation_at: null
+    terminal: false
